@@ -1,0 +1,688 @@
+body{
+   background: linear-gradient(to left, #4a4a4a, #ff7b00);
+}
+
+.slider-container {
+  width: 100%;
+  max-width: 1400px; 
+  margin: auto;
+  overflow: hidden; 
+  position: relative;
+  border-radius: 12px; 
+}
+
+.slider {
+  display: flex;
+  width: 100%;
+  height: 600px; 
+  transition: transform 0.5s ease-in-out; 
+}
+
+.slide {
+  min-width: 100%;
+  width: 100%;
+  height: 100%;
+  transition: all 0.5s ease-in-out; 
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  
+}
+.nav {
+  width: 100%;
+  position: fixed; /* ثابت في الأعلى أثناء الاسكرول */
+  top: 0;
+  left: 0;
+  z-index: 1000; /* لضمان ظهوره فوق السلايدر وكل محتوى الموقع */
+  background: rgba(17, 17, 19, 0.75); /* خلفية داكنة شبه شفافة */
+  backdrop-filter: blur(10px); /* تأثير الزجاج الضبابي الفخم */
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 159, 67, 0.2); /* خط سفلي برتقالي رفيع وناعم */
+  padding: 15px 0;
+  transition: all 0.3s ease;
+}
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 30px;
+  display: flex;
+  justify-content: space-between; /* اللوجو على الشمال والروابط على اليمين */
+  align-items: center;
+}
+.nav .logo {
+  color: #ffffff;
+  font-size: 16pt;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-family: 'Impact', 'Arial Black', sans-serif; /* خط عريض يليق بالرياضة */
+}
+.nav .logo span {
+  color: #ff9f43; /* تلوين الجزء الثاني بالبرتقالي الموحد */
+  margin-left: 5px;
+   font-family: 'Impact', 'Arial Black', sans-serif; 
+}
+
+/* قائمة الروابط */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px; /* مسافة متناسقة بين الأزرار */
+}
+
+.nav-links li {
+  position: relative;
+}
+
+/* تنسيق نصوص الروابط */
+.nav-links li a {
+  color: #e0e0e0;
+   font-family: "Bangers", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  text-decoration: none;
+  font-size: 12pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 8px 0;
+  transition: color 0.3s ease;
+}
+
+/* تأثير الخط المتحرك عند الـ Hover */
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  
+  background-color: #ff9f43; /* الخط باللون البرتقالي */
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.nav-links li a:hover::after,
+.nav-links li a.active::after {
+  width: 100%;
+  left: 0; /* الخط يتفرد من النص ليملا الكلمة بالكامل */
+}
+
+/* تغيير لون النص عند الوقوف عليه أو تفعيله */
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #ff9f43;
+}
+
+/* ==========================================
+   توافق الناف بار مع شاشات الموبايل
+============================================ */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column; /* اللوجو فوق والروابط تحت بانتظام */
+    gap: 15px;
+    padding: 0 15px;
+  }
+  
+  .nav-links {
+    gap: 20px;
+  }
+  
+  .nav-links li a {
+    font-size: 11pt;
+  }
+}
+/* nav ul{
+  
+    display: flex;
+    justify-content: space-between;
+    padding-left: 20%;
+    padding-right: 20%;
+    margin-bottom: 0.5%;
+   box-shadow: 0 30px 35px rgba(0, 0, 0, 0.5);
+   border-radius: 20px;
+}
+nav ul li{
+    list-style: none;
+
+}
+nav ul li a{
+    text-decoration: none;
+    color: rgb(0, 0, 0);
+    font-size: 100%;
+    font-family: "Bangers", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+nav ul li a:hover{
+   color: burlywood;
+   transition: 0.9s;
+  
+} */
+
+.banner-container {
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  margin: auto;
+
+  overflow: hidden;
+
+  display: table; 
+  direction: rtl; 
+}
+
+
+.banner-text {
+  display: table-cell;
+  vertical-align: middle;
+  width: 60%;
+  padding: 40px;
+  text-align: right;
+  color: #ffffff;
+  
+  
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.banner-text h1 {
+  font-size: 28pt;
+  color: #ff9f43; 
+  margin-bottom: 10px;
+}
+
+.banner-text h3 {
+  font-size: 14pt;
+  color: #cccccc;
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+.banner-text p {
+  font-size: 12pt;
+  line-height: 1.6;
+  color: #e0e0e0;
+  margin-bottom: 15px;
+}
+
+.banner-text .en-text {
+  direction: ltr;
+  text-align: left;
+  color: #b0b0b0;
+}
+
+
+.banner-image {
+  display: table-cell;
+  vertical-align: middle;
+  width: 40%;
+  text-align: center;
+  position: relative;
+  
+ 
+  animation: slideInRight 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.banner-image img {
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+}
+
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px); 
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+.trainers-section {
+  display: flex;
+  flex-direction: column;
+  gap: 80px; 
+  max-width: 1500px;
+  margin: auto;
+}
+
+
+.trainer-box {
+  width: 100%;
+  height: 500px;
+  background: linear-gradient(135deg, #232329, #16161c);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  
+ 
+  display: flex;
+  direction: rtl; 
+  
+
+  margin-bottom: 30px; 
+}
+
+
+.trainer-info {
+
+  flex: 1;
+  align-self: center;
+  padding: 40px 50px;
+  text-align: right;
+  color: #ffffff;
+  animation: slideInLeft 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.trainer-info h2 {
+  font-size: 26pt;
+  color: #ff9f43; 
+  margin-bottom: 50px;
+  font-weight: 700;
+}
+
+.trainer-info p {
+  font-size: 12pt;
+  line-height: 1.7;
+  color: #e0e0e0;
+  margin-bottom: 20px;
+}
+
+.trainer-info p strong {
+  color: #e97006; 
+}
+
+
+.btn {
+    text-decoration: none;
+  background-color: #ff9f43;
+  color: #111113;
+  border: none;
+  padding: 12px 30px;
+  font-size: 11pt;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background-color: #ffb366;
+  transform: translateY(-2px); 
+  box-shadow: 0 5px 15px rgba(255, 159, 67, 0.4);
+}
+.trainer-image {
+  width: 40%;
+  display: flex;
+  align-items: flex-end;    
+  justify-content: center; 
+  height: 100%;           
+  overflow: hidden;        
+}
+
+
+.trainer-image img {
+  max-width: 100%;
+  height: auto;          
+  max-height: 100%;       
+  display: block;
+  object-fit: contain;    
+  
+  animation: slideInRight 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .trainer-box {
+    display: block;
+    height: auto;
+    direction: ltr; 
+  }
+  .trainer-info, .trainer-image {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  .trainer-info {
+    padding: 30px 20px;
+  }
+  .trainer-info h2 { font-size: 20pt; }
+  .trainer-image img { max-height: 350px; }
+}
+/* الحاوية الرئيسية للخدمات */
+.service {
+  display: flex;
+  justify-content: space-between; /* توزيع البوكسات بالتساوي */
+  gap: 25px; /* المسافة الفاصلة بين كل بوكس والتاني */
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  direction: rtl; /* اتجاه عام متناسق */
+}
+
+/* تنسيق البوكس الموحد للخدمات */
+.service-box {
+  flex: 1; /* بيخلي الـ 3 بوكسات ياخدوا نفس العرض بالظبط */
+  background: linear-gradient(135deg, #232329, #16161c); /* نفس لون كروت المدربين */
+  border-radius: 16px;
+  padding: 30px 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column; /* ترتيب المحتوى داخلياً بالطول (عنوان، كلام، زرار) */
+  justify-content: space-between; /* بيضمن إن الأزرار كلها تقف على نفس الخط تحت */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-top: 3px solid transparent; /* تجهيز حافة علوية تظهر عند الـ Hover */
+}
+
+/* تأثير رائع عند مرور الماوس على البوكس */
+.service-box:hover {
+  transform: translateY(-8px); /* البوكس بيترفع لفوق شوية */
+  border-top-color: #ff9f43; /* بيظهر خط برتقالي من فوق */
+  box-shadow: 0 15px 30px rgba(255, 159, 67, 0.15);
+}
+
+/* تنسيق العناوين داخل البوكسات */
+.service-box h2 {
+  font-size: 16pt;
+  color: #ff9f43; /* البرتقالي الرياضي الموحد */
+  margin-bottom: 20px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15px;
+}
+
+/* تنسيق النصوص */
+.service-box p {
+  font-size: 11pt;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.service-box .en-text {
+  direction: ltr;
+  text-align: left;
+  color: #b0b0b0; /* لون رمادي خفيف للإنجليزي لتسهيل القراءة */
+}
+
+.service-box .ar-text {
+  direction: rtl;
+  text-align: right;
+  color: #e0e0e0;
+}
+
+/* تنسيق الأزرار داخل بوكس الخدمات */
+.service-btn {
+    text-decoration: none;
+  background-color: transparent;
+  color: #ff9f43;
+  border: 2px solid #ff9f43;
+  padding: 10px 20px;
+  font-size: 11pt;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.service-btn:hover {
+  background-color: #ff9f43;
+  color: #111113;
+  box-shadow: 0 5px 15px rgba(255, 159, 67, 0.3);
+}
+
+/* التوافق الكامل مع شاشات الموبايل */
+@media (max-width: 900px) {
+  .service {
+    flex-direction: column; /* البوكسات بتنزل تحت بعض في الشاشات الصغيرة */
+    gap: 30px;
+  }
+  
+  .service-box {
+    width: 100%;
+  }
+}
+/* ==========================================
+   تنسيق الفوتر الأخير (Footer)
+============================================ */
+.main-footer {
+  width: 100%;
+  background-color: #0d0d0f; /* لون أسود داكن جداً ليفصل عن البوكسات */
+  padding: 30px 20px;
+  margin-top: 60px; /* مسافة تفصله عن آخر قسم فوقه */
+  border-top: 1px solid rgba(255, 159, 67, 0.2); /* خط برتقالي شفاف وبسيط من فوق */
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  direction: rtl; /* متناسق مع اتجاه الموقع */
+}
+
+/* تنسيق النص والحقوق */
+.footer-copyright p {
+  color: #a0a0a5;
+  font-size: 11pt;
+  font-weight: 500;
+}
+
+/* تنسيق الروابط السريعة */
+.footer-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #a0a0a5;
+  text-decoration: none;
+  font-size: 11pt;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ff9f43; /* يضيء بالبرتقالي عند تمرير الماوس */
+}
+
+/* تنسيق أيقونات التواصل */
+.footer-socials {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-socials a {
+  color: #111113;
+  background-color: #ff9f43;
+  text-decoration: none;
+  font-size: 10pt;
+  font-weight: bold;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%; /* دائرة كاملة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+  background-color: #ffffff;
+  color: #ff9f43;
+  transform: translateY(-3px); /* رفعة خفيفة تفاعلية */
+}
+
+/* التوافق مع شاشات الموبايل */
+@media (max-width: 768px) {
+  .footer-content {
+    flex-direction: column; /* العناصر بتنزل تحت بعض بانتظام على الموبايل */
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .footer-links {
+    gap: 15px;
+  }
+}
+/* ==========================================
+   تنسيق فورمة البيانات الرياضية
+============================================ */
+.fitness-form-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+  direction: rtl; /* اتجاه الكتابة عربي */
+}
+
+.form-container {
+  max-width: 700px;
+  margin: auto;
+  background: linear-gradient(135deg, #232329, #16161c); /* نفس لون كروت المدربين والخدمات */
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 159, 67, 0.1);
+}
+
+.form-container h2 {
+  color: #ff9f43; /* البرتقالي الموحد */
+  font-size: 22pt;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.form-container p {
+  color: #a0a0a5;
+  text-align: center;
+  font-size: 11pt;
+  margin-bottom: 30px;
+}
+
+/* المجموعات والحقول */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.form-group label {
+  color: #ffffff;
+  font-size: 11pt;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  background-color: #111113; /* خلفية الحقل داكنة */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px 15px;
+  color: #ffffff;
+  font-size: 11pt;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+/* تأثير عند الضغط داخل الحقل لتغيير لونه للبرتقالي */
+.form-group input:focus {
+  border-color: #ff9f43;
+  box-shadow: 0 0 10px rgba(255, 159, 67, 0.2);
+}
+
+/* لترتيب حقلين جنب بعض في الشاشات الكبيرة */
+.form-row {
+  display: flex;
+  gap: 20px;
+}
+
+/* تنسيق زر الـ Submit */
+.submit-btn {
+  width: 100%;
+  background-color: #ff9f43;
+  color: #111113;
+  border: none;
+  padding: 14px;
+  font-size: 13pt;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #ffb366;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 159, 67, 0.4);
+}
+
+/* التوافق التام مع الموبايل */
+@media (max-width: 600px) {
+  .form-container {
+    padding: 25px 20px;
+  }
+  .form-row {
+    flex-direction: column; /* الحقول تترتب تحت بعض في الموبايل */
+    gap: 0;
+  }
+  .form-container h2 {
+    font-size: 18pt;
+  }
+}
